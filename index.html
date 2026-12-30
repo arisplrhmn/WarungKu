@@ -47,20 +47,20 @@
 </head>
 <body class="bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col overflow-x-hidden pb-24 lg:pb-10 transition-colors duration-200">
 
-    <!-- NAVBAR TERPADU -->
-    <header class="bg-gradient-to-r from-emerald-700 via-teal-700 to-slate-800 dark:from-slate-900 dark:via-emerald-950 dark:to-slate-900 text-white shadow-md sticky top-0 z-30 border-b border-transparent dark:border-slate-800">
+    <!-- NAVBAR TERPADU (BERUBAH IDENTITAS SESUAI MODE AKTIF) -->
+    <header id="main-header" class="bg-gradient-to-r from-emerald-700 via-teal-700 to-slate-800 dark:from-slate-900 dark:via-emerald-950 dark:to-slate-900 text-white shadow-md sticky top-0 z-30 border-b border-transparent dark:border-slate-800 transition-colors duration-200">
         <div class="max-w-5xl mx-auto px-3.5 sm:px-5 py-2.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5">
             <!-- Brand & Info -->
             <div class="flex items-center gap-2.5 min-w-0 flex-1 sm:flex-initial">
-                <div class="bg-white/20 p-2 rounded-xl shrink-0">
-                    <i data-lucide="layers" class="w-5 h-5 text-white"></i>
+                <div id="header-brand-icon" class="bg-white/20 p-2 rounded-xl shrink-0">
+                    <i data-lucide="store" class="w-5 h-5 text-white"></i>
                 </div>
                 <div class="min-w-0">
                     <div class="flex items-center gap-1.5">
-                        <h1 class="font-extrabold text-sm sm:text-base tracking-tight leading-none truncate">WarungKu & DompetKu</h1>
+                        <h1 id="header-brand-title" class="font-extrabold text-sm sm:text-base tracking-tight leading-none truncate">WarungKu</h1>
                         <span class="text-[9px] font-bold uppercase tracking-wider bg-amber-400 text-slate-900 px-1.5 py-0.5 rounded-full shrink-0">Pro</span>
                     </div>
-                    <p class="text-[10px] sm:text-[11px] text-emerald-100/90 dark:text-slate-400 mt-0.5 truncate">Belanja, Stock Produk, Kas & 4 Dompet</p>
+                    <p id="header-brand-subtitle" class="text-[10px] sm:text-[11px] text-emerald-100/90 dark:text-slate-400 mt-0.5 truncate">Belanja, Stock Produk, Kas Warung & Kasbon</p>
                 </div>
             </div>
 
@@ -76,8 +76,8 @@
                 </button>
             </div>
 
-            <!-- Switcher Mode Utama -->
-            <div class="w-full sm:w-auto order-3 sm:order-2 grid grid-cols-2 sm:flex items-center bg-black/25 p-1 rounded-xl border border-white/10 shrink-0">
+            <!-- Switcher Mode Utama (Terisolasi Penuh) -->
+            <div class="w-full sm:w-auto order-3 sm:order-2 grid grid-cols-2 sm:flex items-center bg-black/25 p-1 rounded-xl border border-white/10 shrink-0" role="tablist" aria-label="Mode Aplikasi">
                 <button type="button" id="mode-btn-warung" onclick="switchAppMode('warung')" class="flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white text-emerald-800 shadow-xs transition">
                     <i data-lucide="store" class="w-3.5 h-3.5"></i>
                     <span>WarungKu</span>
@@ -91,9 +91,9 @@
     </header>
 
     <!-- =================================================================== -->
-    <!-- MODUL 1: WARUNGKU PRO (BELANJA, STOCK PRODUK, KAS WARUNG & KASBON)  -->
+    <!-- MODUL 1: WARUNGKU PRO (TERISOLASI - HANYA TAMPIL DI MODE WARUNG)    -->
     <!-- =================================================================== -->
-    <div id="app-view-warung" class="flex-1 max-w-5xl w-full mx-auto px-3.5 sm:px-5 py-4 space-y-4">
+    <div id="app-view-warung" data-module="warungku" class="flex-1 max-w-5xl w-full mx-auto px-3.5 sm:px-5 py-4 space-y-4">
 
         <!-- NAVIGASI TABS WARUNGKU YANG RAPIH (4 MENU UTAMA) -->
         <div class="bg-white dark:bg-slate-900 p-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs grid grid-cols-2 sm:grid-cols-4 gap-1.5">
@@ -151,7 +151,7 @@
                 <div id="list-belanja" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
             </section>
 
-            <!-- PANEL 2: STOCK PRODUK (STOK SAAT INI, PRODUK KELUAR HARI INI & PRODUK MASUK) -->
+            <!-- PANEL 2: STOCK PRODUK -->
             <section id="panel-stok" class="hidden space-y-3.5 fade-in">
                 <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xs space-y-3.5">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
@@ -175,7 +175,6 @@
                         </div>
                     </div>
 
-                    <!-- Sub-Navigasi Stock Produk -->
                     <div class="grid grid-cols-3 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl gap-1">
                         <button type="button" id="stok-subnav-semua" onclick="switchStokSubTab('semua')" class="py-2 px-2.5 rounded-lg text-xs font-extrabold bg-amber-600 text-white shadow-2xs transition truncate">
                             Daftar Stock (<span id="badge-stok-total">0</span>)
@@ -189,7 +188,6 @@
                     </div>
                 </div>
 
-                <!-- SUB-PANEL 1: DAFTAR STOCK PRODUK -->
                 <div id="stok-view-semua" class="space-y-3">
                     <div class="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xs grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <div class="relative">
@@ -204,7 +202,6 @@
                     <div id="list-stok-produk" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
                 </div>
 
-                <!-- SUB-PANEL 2: NAVIGASI PRODUK YANG KELUAR HARI ITU -->
                 <div id="stok-view-keluar" class="hidden space-y-3">
                     <div class="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-rose-200/80 dark:border-rose-900/50 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                         <div class="flex items-center gap-2 flex-1">
@@ -220,7 +217,6 @@
                     <div id="list-stok-keluar" class="space-y-2.5"></div>
                 </div>
 
-                <!-- SUB-PANEL 3: NAVIGASI PRODUK YANG MASUK -->
                 <div id="stok-view-masuk" class="hidden space-y-3">
                     <div class="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-emerald-200/80 dark:border-emerald-900/50 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                         <div class="flex items-center gap-2 flex-1">
@@ -237,10 +233,9 @@
                 </div>
             </section>
 
-            <!-- PANEL 3: KAS WARUNG (TERINTEGRASI DENGAN DOMPETKU) -->
+            <!-- PANEL 3: KAS WARUNG -->
             <section id="panel-keuangan" class="hidden space-y-3.5 fade-in">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <!-- Kartu Kas Warung -->
                     <div class="bg-gradient-to-br from-emerald-600 to-teal-700 dark:from-emerald-950 dark:to-teal-950 text-white p-4 rounded-2xl shadow-sm border border-emerald-500/30 flex flex-col justify-between gap-3">
                         <div class="flex items-start justify-between gap-2">
                             <div>
@@ -268,7 +263,6 @@
                         </div>
                     </div>
 
-                    <!-- Kartu Dompet Tujuan -->
                     <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-2xs border border-indigo-200/80 dark:border-indigo-900/60 flex flex-col justify-between gap-2.5">
                         <div class="flex items-center justify-between gap-2">
                             <div class="flex items-center gap-2.5 min-w-0">
@@ -298,7 +292,6 @@
                     </div>
                 </div>
 
-                <!-- Filter & Tombol Catat Pendapatan -->
                 <div class="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xs space-y-3">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                         <div class="grid grid-cols-2 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl gap-1 w-full sm:w-auto">
@@ -326,7 +319,6 @@
 
                 <div id="list-keuangan" class="space-y-2.5"></div>
 
-                <!-- Riwayat Uang Kas Pindah ke Dompet -->
                 <div id="section-riwayat-dompet" class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xs space-y-2.5">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-2">
@@ -338,7 +330,6 @@
                     <div id="list-transfer-dompet" class="space-y-2"></div>
                 </div>
 
-                <!-- Grafik Pendapatan Kas 7 Hari -->
                 <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xs">
                     <div class="flex items-center justify-between mb-3">
                         <div>
@@ -385,20 +376,20 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- MODUL 2: DOMPETKU (4 DOMPET & RIWAYAT TRANSAKSI)                    -->
+    <!-- MODUL 2: DOMPETKU (TERISOLASI - HANYA 4 DOMPET & RIWAYAT)          -->
     <!-- =================================================================== -->
-    <div id="app-view-dompet" class="hidden flex-grow max-w-5xl w-full mx-auto px-3.5 sm:px-5 py-4 space-y-5 fade-in">
+    <div id="app-view-dompet" data-module="dompetku" class="hidden flex-grow max-w-5xl w-full mx-auto px-3.5 sm:px-5 py-4 space-y-5 fade-in">
 
         <!-- BAGIAN DOMPET (MyBCA, BANK JAGO, CASH, BELANJA + TOTAL) -->
         <section class="space-y-3.5">
             <!-- Total Keseluruhan -->
-            <div class="bg-gradient-to-r from-slate-800 to-slate-900 dark:from-slate-900 dark:to-slate-950 text-white p-4 sm:p-5 rounded-2xl shadow-md flex flex-col sm:flex-row justify-between sm:items-center gap-3.5 border border-slate-700">
+            <div class="bg-gradient-to-r from-indigo-900 via-slate-900 to-slate-950 text-white p-4 sm:p-5 rounded-2xl shadow-md flex flex-col sm:flex-row justify-between sm:items-center gap-3.5 border border-indigo-500/30">
                 <div>
-                    <p class="text-[11px] sm:text-xs text-slate-400 font-medium uppercase tracking-wider">Total Semua Saldo (4 Dompet)</p>
+                    <p class="text-[11px] sm:text-xs text-indigo-200/80 font-medium uppercase tracking-wider">Total Semua Saldo DompetKu (4 Dompet)</p>
                     <h2 id="totalBalanceDisplay" class="text-2xl sm:text-3xl font-bold mt-1">Rp 0</h2>
                 </div>
                 <div class="flex flex-col sm:items-end gap-2.5 w-full sm:w-auto">
-                    <button onclick="openTransactionModal()" type="button" class="w-full sm:w-auto justify-center bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition-all flex items-center gap-1.5">
+                    <button onclick="openTransactionModal()" type="button" class="w-full sm:w-auto justify-center bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition-all flex items-center gap-1.5">
                         <i data-lucide="plus" class="w-4 h-4"></i>
                         <span>Catat Transaksi</span>
                     </button>
@@ -640,7 +631,6 @@
     <!-- =================================================================== -->
     <!-- MODAL-MODAL WARUNGKU PRO                                            -->
     <!-- =================================================================== -->
-    <!-- MODAL PENGATURAN DOMPET WARUNG -->
     <div id="modal-setting-dompet" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
         <div class="bg-white dark:bg-slate-900 border border-transparent dark:border-slate-800 rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
@@ -683,7 +673,6 @@
         </div>
     </div>
 
-    <!-- MODAL PINDAH UANG KAS KE DOMPET (TERHUBUNG KE DOMPETKU) -->
     <div id="modal-pindah-dompet" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
         <div class="bg-white dark:bg-slate-900 border border-transparent dark:border-slate-800 rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
@@ -743,7 +732,6 @@
         </div>
     </div>
 
-    <!-- MODAL BELANJA (DENGAN OPSI CATAT KE PENGELUARAN DOMPETKU) -->
     <div id="modal-belanja" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
         <div class="bg-white dark:bg-slate-900 border border-transparent dark:border-slate-800 rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
@@ -807,7 +795,6 @@
                     <input type="text" id="belanja-catatan" placeholder="Contoh: Bayar tunai / nota disimpan di laci" class="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-sm text-slate-800 dark:text-slate-100">
                 </div>
 
-                <!-- Dokumentasi Struk -->
                 <div class="space-y-2">
                     <div class="flex items-center justify-between gap-2">
                         <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Tambahkan Struk / Foto Dokumentasi</label>
@@ -851,7 +838,6 @@
         </div>
     </div>
 
-    <!-- MODAL EDIT CEPAT JUDUL GRUP BELANJA -->
     <div id="modal-edit-grup-belanja" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
         <div class="bg-white dark:bg-slate-900 border border-transparent dark:border-slate-800 rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
             <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
@@ -872,7 +858,6 @@
         </div>
     </div>
 
-    <!-- MODAL LIHAT FOTO STRUK -->
     <div id="modal-lihat-struk" class="fixed inset-0 bg-slate-900/80 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
         <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
             <div class="flex items-center justify-between px-4 py-3 border-b border-slate-100 dark:border-slate-800">
@@ -897,7 +882,6 @@
         </div>
     </div>
 
-    <!-- MODAL FORM KAS WARUNG -->
     <div id="modal-keuangan" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
         <div class="bg-white dark:bg-slate-900 border border-transparent dark:border-slate-800 rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
@@ -922,7 +906,6 @@
         </div>
     </div>
 
-    <!-- MODAL FORM KASBON PELANGGAN WARUNG -->
     <div id="modal-kasbon" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
         <div class="bg-white dark:bg-slate-900 border border-transparent dark:border-slate-800 rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
@@ -957,7 +940,6 @@
         </div>
     </div>
 
-    <!-- MODAL TAMBAH / EDIT MASTER STOCK PRODUK -->
     <div id="modal-produk-stok" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
         <div class="bg-white dark:bg-slate-900 border border-transparent dark:border-slate-800 rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
@@ -988,7 +970,6 @@
         </div>
     </div>
 
-    <!-- MODAL MUTASI PRODUK KELUAR / MASUK (OTOMATIS KURANG / TAMBAH STOCK) -->
     <div id="modal-mutasi-stok" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
         <div class="bg-white dark:bg-slate-900 border border-transparent dark:border-slate-800 rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
@@ -1028,7 +1009,6 @@
         </div>
     </div>
 
-    <!-- MODAL KONFIRMASI HAPUS WARUNGKU -->
     <div id="modal-hapus" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
         <div class="bg-white dark:bg-slate-900 border border-transparent dark:border-slate-800 rounded-2xl max-w-sm w-full p-5 shadow-xl text-center space-y-3">
             <div class="w-11 h-11 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto">
@@ -1048,11 +1028,10 @@
     <!-- =================================================================== -->
     <!-- MODAL-MODAL DOMPETKU (4 DOMPET)                                     -->
     <!-- =================================================================== -->
-    <!-- MODAL TRANSAKSI DOMPETKU -->
     <div id="transactionModal" onclick="if(event.target === this) closeTransactionModal()" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full shadow-xl border border-slate-200 dark:border-slate-800 overflow-hidden fade-in max-h-[92vh] overflow-y-auto">
             <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
-                <h3 id="txModalTitle" class="font-bold text-base">Catat Transaksi Dompet</h3>
+                <h3 id="txModalTitle" class="font-bold text-base">Catat Transaksi DompetKu</h3>
                 <button type="button" onclick="closeTransactionModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
@@ -1102,32 +1081,31 @@
                     <div class="relative">
                         <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-semibold text-sm">Rp</span>
                         <input type="number" id="txAmountInput" placeholder="0" min="0" 
-                            class="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-base font-bold outline-none focus:border-emerald-500">
+                            class="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-base font-bold outline-none focus:border-indigo-500">
                     </div>
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Keterangan</label>
-                    <input type="text" id="txDescInput" placeholder="Contoh: Gaji, Stok Warung, Belanja Harian..." 
-                        class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-sm outline-none focus:border-emerald-500">
+                    <input type="text" id="txDescInput" placeholder="Contoh: Gaji, Transfer, Belanja Harian..." 
+                        class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-sm outline-none focus:border-indigo-500">
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Tanggal Transaksi</label>
                     <input type="date" id="txDateInput" 
-                        class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-sm outline-none focus:border-emerald-500">
-                    <p class="text-[11px] text-slate-400 mt-1">Format Tampilan: <span id="txDatePreview" class="font-bold text-emerald-600 dark:text-emerald-400">-</span></p>
+                        class="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-sm outline-none focus:border-indigo-500">
+                    <p class="text-[11px] text-slate-400 mt-1">Format Tampilan: <span id="txDatePreview" class="font-bold text-indigo-600 dark:text-indigo-400">-</span></p>
                 </div>
             </div>
 
             <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2.5">
                 <button type="button" onclick="closeTransactionModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">Batal</button>
-                <button type="button" onclick="saveTransaction()" class="px-5 py-2 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs">Simpan</button>
+                <button type="button" onclick="saveTransaction()" class="px-5 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs">Simpan</button>
             </div>
         </div>
     </div>
 
-    <!-- MODAL EDIT SALDO DOMPET & LOGO BANK -->
     <div id="editWalletModal" onclick="if(event.target === this) closeEditWalletModal()" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full shadow-xl border border-slate-200 dark:border-slate-800 overflow-hidden fade-in">
             <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
@@ -1179,7 +1157,6 @@
         </div>
     </div>
 
-    <!-- MODAL KONFIRMASI HAPUS DOMPETKU -->
     <div id="deleteModal" onclick="if(event.target === this) closeDeleteModal()" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-xs w-full p-5 shadow-xl border border-slate-200 dark:border-slate-800 text-center fade-in">
             <div class="w-12 h-12 bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 rounded-full flex items-center justify-center mx-auto mb-3">
@@ -1194,7 +1171,6 @@
         </div>
     </div>
 
-    <!-- MODAL DETAIL RIWAYAT TRANSAKSI DOMPETKU -->
     <div id="detailModal" onclick="if(event.target === this) closeDetailModal()" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full shadow-xl border border-slate-200 dark:border-slate-800 overflow-hidden fade-in">
             <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
@@ -1335,6 +1311,25 @@
             el.classList.remove('flex');
         };
 
+        const closeAllWarungModals = () => {
+            [
+                'modal-setting-dompet',
+                'modal-pindah-dompet',
+                'modal-belanja',
+                'modal-edit-grup-belanja',
+                'modal-lihat-struk',
+                'modal-keuangan',
+                'modal-kasbon',
+                'modal-produk-stok',
+                'modal-mutasi-stok',
+                'modal-hapus'
+            ].forEach(closeModal);
+        };
+
+        const closeAllDompetModals = () => {
+            ['transactionModal', 'editWalletModal', 'deleteModal', 'detailModal'].forEach(closeModal);
+        };
+
         const applyTheme = (theme) => {
             const isDark = theme === 'dark';
             document.documentElement.classList.toggle('dark', isDark);
@@ -1344,7 +1339,7 @@
             if (sun) sun.classList.toggle('hidden', !isDark);
             localStorage.setItem('warung_theme', theme);
             localStorage.setItem('dompetku_theme', theme);
-            if (!document.getElementById('panel-keuangan')?.classList.contains('hidden')) {
+            if (activeAppMode === 'warung' && activeTab === 'keuangan') {
                 renderChartKeuangan();
             }
         };
@@ -1355,27 +1350,57 @@
             showToast(next === 'dark' ? 'Mode Gelap aktif' : 'Mode Terang aktif');
         };
 
+        const updateHeaderIdentity = (mode) => {
+            const header = document.getElementById('main-header');
+            const title = document.getElementById('header-brand-title');
+            const subtitle = document.getElementById('header-brand-subtitle');
+            const iconWrap = document.getElementById('header-brand-icon');
+            const btnWarung = document.getElementById('mode-btn-warung');
+            const btnDompet = document.getElementById('mode-btn-dompet');
+
+            if (mode === 'dompet') {
+                if (header) header.className = 'bg-gradient-to-r from-indigo-800 via-blue-800 to-slate-900 dark:from-slate-950 dark:via-indigo-950 dark:to-slate-950 text-white shadow-md sticky top-0 z-30 border-b border-transparent dark:border-slate-800 transition-colors duration-200';
+                if (title) title.textContent = 'DompetKu';
+                if (subtitle) subtitle.textContent = '4 Dompet Pribadi: MyBCA, Bank Jago, Cash & Belanja';
+                if (iconWrap) iconWrap.innerHTML = '<i data-lucide="wallet" class="w-5 h-5 text-white"></i>';
+                if (btnDompet) btnDompet.className = 'flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white text-indigo-800 shadow-xs transition';
+                if (btnWarung) btnWarung.className = 'flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-white/85 hover:text-white transition';
+            } else {
+                if (header) header.className = 'bg-gradient-to-r from-emerald-700 via-teal-700 to-slate-800 dark:from-slate-900 dark:via-emerald-950 dark:to-slate-900 text-white shadow-md sticky top-0 z-30 border-b border-transparent dark:border-slate-800 transition-colors duration-200';
+                if (title) title.textContent = 'WarungKu';
+                if (subtitle) subtitle.textContent = 'Belanja, Stock Produk, Kas Warung & Kasbon';
+                if (iconWrap) iconWrap.innerHTML = '<i data-lucide="store" class="w-5 h-5 text-white"></i>';
+                if (btnWarung) btnWarung.className = 'flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white text-emerald-800 shadow-xs transition';
+                if (btnDompet) btnDompet.className = 'flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-white/85 hover:text-white transition';
+            }
+        };
+
         const switchAppMode = (mode) => {
             activeAppMode = mode === 'dompet' ? 'dompet' : 'warung';
             localStorage.setItem(STORAGE_MODE_KEY, activeAppMode);
 
             const warungView = document.getElementById('app-view-warung');
             const dompetView = document.getElementById('app-view-dompet');
-            const btnWarung = document.getElementById('mode-btn-warung');
-            const btnDompet = document.getElementById('mode-btn-dompet');
 
             if (activeAppMode === 'dompet') {
+                // Isolasi ketat: tutup modal WarungKu & hancurkan chart WarungKu saat masuk DompetKu
+                closeAllWarungModals();
+                if (chartKeuanganInstance) {
+                    chartKeuanganInstance.destroy();
+                    chartKeuanganInstance = null;
+                }
                 warungView?.classList.add('hidden');
                 dompetView?.classList.remove('hidden');
-                if (btnDompet) btnDompet.className = 'flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white text-emerald-800 shadow-xs transition';
-                if (btnWarung) btnWarung.className = 'flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-white/85 hover:text-white transition';
+                updateHeaderIdentity('dompet');
                 renderAllDompet();
             } else {
-                warungView?.classList.remove('hidden');
+                // Isolasi ketat: tutup modal DompetKu saat masuk WarungKu
+                closeAllDompetModals();
                 dompetView?.classList.add('hidden');
-                if (btnWarung) btnWarung.className = 'flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white text-emerald-800 shadow-xs transition';
-                if (btnDompet) btnDompet.className = 'flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold text-white/85 hover:text-white transition';
+                warungView?.classList.remove('hidden');
+                updateHeaderIdentity('warung');
                 switchTab(activeTab);
+                syncData();
             }
             lucide.createIcons();
         };
@@ -1415,7 +1440,7 @@
                 }
             });
 
-            if (activeTab === 'keuangan') {
+            if (activeAppMode === 'warung' && activeTab === 'keuangan') {
                 renderChartKeuangan();
             }
             lucide.createIcons();
@@ -1443,7 +1468,6 @@
             } catch (e) {
                 console.error('Gagal memuat data WarungKu:', e);
             }
-            syncData();
         };
 
         const saveWarungData = () => {
@@ -1668,7 +1692,6 @@
                         createdAt: Date.now()
                     });
                     saveDompetState();
-                    renderAllDompet();
                 }
                 showToast('Belanja tersimpan!');
             }
@@ -1800,7 +1823,7 @@
             lucide.createIcons();
         };
 
-        // --- STOCK PRODUK, KELUAR HARI INI & MASUK ---
+        // --- STOCK PRODUK ---
         const switchStokSubTab = (sub) => {
             const valid = ['semua', 'keluar', 'masuk'];
             activeStokSubTab = valid.includes(sub) ? sub : 'semua';
@@ -2037,7 +2060,6 @@
             if (badgeKeluar) badgeKeluar.textContent = keluarFiltered.reduce((a, b) => a + (Number(b.qty) || 0), 0);
             if (badgeMasuk) badgeMasuk.textContent = masukFiltered.reduce((a, b) => a + (Number(b.qty) || 0), 0);
 
-            // 1. Render Daftar Master Stock Produk
             const listStokEl = document.getElementById('list-stok-produk');
             const totalUnitEl = document.getElementById('stok-total-unit');
             const q = (document.getElementById('stok-search')?.value || '').toLowerCase().trim();
@@ -2089,7 +2111,6 @@
                 }
             }
 
-            // 2. Render Riwayat Produk Keluar Hari Itu
             const listKeluarEl = document.getElementById('list-stok-keluar');
             if (listKeluarEl) {
                 if (!keluarFiltered.length) {
@@ -2115,7 +2136,6 @@
                 }
             }
 
-            // 3. Render Riwayat Produk Masuk
             const listMasukEl = document.getElementById('list-stok-masuk');
             if (listMasukEl) {
                 if (!masukFiltered.length) {
@@ -2368,7 +2388,6 @@
                     createdAt: Date.now()
                 });
                 saveDompetState();
-                renderAllDompet();
             }
 
             saveWarungData();
@@ -2424,6 +2443,7 @@
         };
 
         const renderChartKeuangan = () => {
+            if (activeAppMode !== 'warung') return;
             const canvas = document.getElementById('chartKeuangan');
             if (!canvas || typeof Chart === 'undefined') return;
 
@@ -2598,7 +2618,7 @@
             renderStokProduk();
             renderKeuangan();
             renderKasbon();
-            if (!document.getElementById('panel-keuangan')?.classList.contains('hidden')) {
+            if (activeAppMode === 'warung' && activeTab === 'keuangan') {
                 renderChartKeuangan();
             }
         };
@@ -2858,7 +2878,7 @@
             if (editId) {
                 const tx = dompetTransactions.find(t => t.id === editId);
                 if (!tx) return;
-                title.textContent = 'Edit Transaksi Dompet';
+                title.textContent = 'Edit Transaksi DompetKu';
                 document.getElementById('editTxId').value = tx.id;
                 setTxType(tx.type);
                 setTxWallet(tx.wallet);
@@ -2866,7 +2886,7 @@
                 document.getElementById('txDescInput').value = tx.desc || '';
                 dateInp.value = tx.date || getToday();
             } else {
-                title.textContent = 'Catat Transaksi Dompet';
+                title.textContent = 'Catat Transaksi DompetKu';
                 document.getElementById('editTxId').value = '';
                 setTxType('IN');
                 setTxWallet('BCA');
@@ -3105,7 +3125,7 @@
                             };
                         }
                         saveWarungData();
-                        syncData();
+                        if (activeAppMode === 'warung') syncData();
                         restoredWarung = true;
                     }
 
@@ -3129,7 +3149,7 @@
                             };
                         }
                         saveDompetState();
-                        renderAllDompet();
+                        if (activeAppMode === 'dompet') renderAllDompet();
                         restoredDompet = true;
                     }
 
@@ -3159,9 +3179,8 @@
             if (filterTglEl) filterTglEl.value = getToday();
 
             loadDompetState();
-            renderAllDompet();
-
             loadWarungData();
+
             switchAppMode(activeAppMode);
             lucide.createIcons();
         });

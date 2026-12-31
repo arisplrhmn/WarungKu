@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>WarungKu Pro - Kelola Belanja & Stock Produk</title>
+    <!-- PWA Manifest & Mobile Meta Tags -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#047857">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="WarungKu Pro">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -62,8 +69,12 @@
                 </div>
             </div>
 
-            <!-- Aksi Backup & Dark Mode -->
+            <!-- Aksi Install, Backup & Dark Mode -->
             <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" id="btn-install-pwa" onclick="installWarungPWA()" class="hidden items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-900 p-2 sm:px-3 sm:py-1.5 rounded-xl text-xs font-extrabold transition shadow-xs" title="Install Aplikasi WarungKu">
+                    <i data-lucide="download" class="w-4 h-4 sm:w-3.5 sm:h-3.5"></i>
+                    <span class="hidden sm:inline">Install</span>
+                </button>
                 <button type="button" onclick="toggleDarkMode()" id="btn-theme-toggle" class="p-2 bg-white/15 hover:bg-white/25 rounded-xl text-white transition" title="Ganti Mode Terang / Gelap">
                     <i id="icon-theme-moon" data-lucide="moon" class="w-4 h-4"></i>
                     <i id="icon-theme-sun" data-lucide="sun" class="w-4 h-4 hidden text-amber-300"></i>
@@ -1431,13 +1442,50 @@
         };
 
         // =====================================================================
-        // INISIALISASI APLIKASI
+        // INISIALISASI APLIKASI & PWA
         // =====================================================================
+        let deferredWarungPrompt = null;
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredWarungPrompt = e;
+            const btn = document.getElementById('btn-install-pwa');
+            if (btn) {
+                btn.classList.remove('hidden');
+                btn.classList.add('flex');
+            }
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredWarungPrompt = null;
+            const btn = document.getElementById('btn-install-pwa');
+            if (btn) btn.classList.add('hidden');
+            showToast('WarungKu Pro berhasil diinstal!');
+        });
+
+        const installWarungPWA = async () => {
+            if (!deferredWarungPrompt) return;
+            deferredWarungPrompt.prompt();
+            await deferredWarungPrompt.userChoice;
+            deferredWarungPrompt = null;
+            const btn = document.getElementById('btn-install-pwa');
+            if (btn) btn.classList.add('hidden');
+        };
+
+        const registerWarungServiceWorker = () => {
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('./sw.js').catch((err) => {
+                    console.error('WarungKu SW gagal didaftarkan:', err);
+                });
+            }
+        };
+
         document.addEventListener('DOMContentLoaded', () => {
             const savedTheme = localStorage.getItem('warung_theme') ||
                 (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
             applyTheme(savedTheme);
 
+            registerWarungServiceWorker();
             loadWarungData();
             switchTab('belanja');
             syncData();
